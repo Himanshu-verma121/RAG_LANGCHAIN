@@ -10,7 +10,7 @@ from config import COLLECTION_NAME, VECTOR_DIR
 
 
 def _clean_metadata(metadata: Dict[str, Any]) -> Dict[str, Any]:
-    """ChromaDB only accepts str, int, float, bool. Drop None, stringify the rest."""
+    
     clean: Dict[str, Any] = {}
     for key, value in metadata.items():
         if value is None:
@@ -28,7 +28,6 @@ class VectorStoreManager:
         self.collection = self._get_collection()
 
     def _get_collection(self):
-        # "cosine" space means: similarity = 1 - distance
         return self.client.get_or_create_collection(
             name=self.collection_name, metadata={"hnsw:space": "cosine"}
         )
@@ -43,8 +42,7 @@ class VectorStoreManager:
         for doc in documents:
             source = str(doc.metadata.get("source", ""))
             page = str(doc.metadata.get("page", ""))
-            # Same text from the same page always gets the same ID, so re-indexing
-            # a PDF never creates duplicates.
+            
             raw = f"{source}|{page}|{doc.page_content}"
             ids.append(hashlib.sha1(raw.encode("utf-8")).hexdigest())
             metadatas.append(_clean_metadata(doc.metadata))
@@ -65,6 +63,12 @@ class VectorStoreManager:
             query_embeddings=[np.asarray(query_embedding).tolist()],
             n_results=min(top_k, total),
         )
+
+    def list_sources(self) -> List[str]:
+        if self.count() == 0:
+            return []
+        metadatas = self.collection.get(include=["metadatas"])["metadatas"] or []
+        return sorted({Path(str(m.get("source", ""))).name for m in metadatas if m.get("source")})
 
     def reset(self) -> None:
         """Delete everything and start with an empty collection."""

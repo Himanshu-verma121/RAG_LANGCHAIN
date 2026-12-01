@@ -20,7 +20,7 @@ DEFAULT_SCORE_THRESHOLD = 0.0
 PROVIDERS = {
     "Groq": {
         "env_key": "GROQ_API_KEY",
-        "models": ["qwen/qwen3-32b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+        "models": ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
     },
     "OpenAI": {
         "env_key": "OPENAI_API_KEY",
