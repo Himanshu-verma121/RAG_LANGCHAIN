@@ -105,3 +105,17 @@ streamlit run app.py
 ## Repository
 
 [GitHub Repository](https://github.com/Himanshu-verma121/RAG_LANGCHAIN)
+
+## Demo & Screenshots
+
+The live application is available above. Screenshots can be added to `docs/images/` using the filenames below.
+
+| Screen | Screenshot file |
+|---|---|
+| Pdf Upload | `docs/images/pdf-upload.png` |
+| Document Processing | `docs/images/document-processing.png` |
+| Chat Answer With Sources | `docs/images/chat-answer-with-sources.png` |
+| Retrieved Context | `docs/images/retrieved-context.png` |
+
+> **Screenshot setup:** Create the `docs/images/` folder if it does not exist, add the screenshots using these exact filenames, and then embed them here with Markdown image links. No screenshot image files are currently present in this repository's tracked image assets for this demo section.
+
