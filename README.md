@@ -2,6 +2,12 @@
 
 A Streamlit-based **Retrieval-Augmented Generation (RAG)** application for querying PDF documents using semantic search and LLM-powered responses. The app indexes PDF content in ChromaDB, retrieves relevant passages for each query, and generates context-grounded answers with source excerpts and page references.
 
+## Live Demo
+
+Try the deployed application here:
+
+**[Open RAG LangChain App](https://raglangchain-dmetqp4abuuu4jdqogolqy.streamlit.app/)**
+
 ## Features
 
 - PDF upload and text extraction
@@ -58,7 +64,7 @@ git clone https://github.com/Himanshu-verma121/RAG_LANGCHAIN.git
 cd RAG_LANGCHAIN
 
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 
 pip install -r requirements.txt
