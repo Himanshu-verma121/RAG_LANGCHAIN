@@ -108,7 +108,9 @@ streamlit run app.py
 
 ## Screenshots
 
-To add screenshots, open this README on GitHub and click the pencil (**Edit**) button. Drag and drop your screenshots directly into this section. GitHub will upload each image and insert its Markdown link automatically.
+<img width="1741" height="924" alt="Screenshot 2026-12-01 233018" src="https://github.com/user-attachments/assets/a89f868b-065f-4416-99f2-5e650bef836e" />
+<img width="1164" height="590" alt="Screenshot 2026-12-01 233147" src="https://github.com/user-attachments/assets/431ecae4-99ed-4788-b5eb-131b2e0927f9" />
+<img width="1428" height="876" alt="Screenshot 2026-12-01 233125" src="https://github.com/user-attachments/assets/155e5e64-10fc-4110-8073-09d96260ae84" />
 
-<!-- Drag and drop RAG LangChain screenshots below this line. -->
+
 
